@@ -1,0 +1,360 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+// @import './variables.scss';
+
+/* 定义CSS变量 */
+:root {
+  --background: 0 0% 100%; /* hsl(0, 0%, 100%) - 白色 (页面背景) */
+  --foreground: 222.2 84% 4.9%; /* hsl(222.2, 84%, 4.9%) - 近黑色 */
+
+  --card: 210 40% 97%; /* 亮色模式下，卡片背景 */
+  --card-foreground: 222.2 84% 4.9%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+
+  --primary: 221.2 83.2% 53.3%; /* hsl(221.2, 83.2%, 53.3%) - 蓝色 */
+  --primary-foreground: 210 20% 98%; /* hsl(210, 20%, 98%) - 亮白色 */
+
+  --secondary: 210 40% 96.1%; /* hsl(210, 40%, 96.1%) - 浅灰色 */
+  --secondary-foreground: 222.2 47.4% 11.2%; /* hsl(222.2, 47.4%, 11.2%) - 深灰色 */
+
+  --muted: 210 40% 90%; /* 亮色模式下，柔和背景色（如菜单悬停） */
+  --muted-foreground: 215.4 16.3% 46.9%;
+
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+
+  --destructive: 0 84.2% 60.2%; /* hsl(0, 84.2%, 60.2%) - 红色 */
+  --destructive-foreground: 210 20% 98%;
+
+  --border: 214.3 31.8% 91.4%; /* hsl(214.3, 31.8%, 91.4%) - 浅边框色 */
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+
+  --radius: 0.5rem;
+
+  /* 新增：el-table 专用颜色变量 (亮色模式) */
+  --el-table-bg: 210 20% 98%; /* 表格主体背景，比页面背景略深 */
+  --el-table-header-bg: 210 20% 95%; /* 表格头部背景，比表格主体背景略深 */
+  --el-table-hover-bg: 210 20% 95%; /* 表格行悬停背景 */
+
+  /* 新增：Element Plus 输入框/选择框相关颜色变量 (亮色模式) */
+  --el-fill-color-blank: hsl(var(--input)); /* 输入框背景色 */
+  --el-border-color: hsl(var(--border)); /* 边框颜色 */
+  --el-text-color-regular: hsl(var(--foreground)); /* 文本颜色 */
+  --el-text-color-placeholder: hsl(var(--muted-foreground)); /* 占位符颜色 */
+  --el-border-color-hover: hsl(var(--primary)); /* 悬停边框颜色 */
+  --el-color-primary: hsl(var(--primary)); /* 主要颜色，影响选中项等 */
+  --el-color-primary-light-9: hsl(var(--primary) / 0.1); /* 主要颜色浅色版本，用于背景 */
+}
+
+/* 暗黑模式下的CSS变量 */
+.dark {
+  --background: 222.2 84% 4.9%; /* 主背景色：深蓝色/黑色 (页面背景) */
+  --foreground: 210 20% 98%; /* 前景色：亮白色 */
+
+  --card: 220 80% 10%; /* 暗黑模式下，卡片背景 */
+  --card-foreground: 210 20% 98%;
+
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 20% 98%;
+
+  --primary: 217.2 91.2% 59.8%; /* 亮蓝色 */
+  --primary-foreground: 222.2 47.4% 11.2%;
+
+  --secondary: 217.2 32.4% 17.5%;
+  --secondary-foreground: 210 20% 98%;
+
+  --muted: 217.2 32.4% 20%; /* 暗黑模式下，柔和背景色（如菜单悬停） */
+  --muted-foreground: 215 20.2% 65.1%;
+
+  --accent: 217.2 32.4% 17.5%;
+  --accent-foreground: 210 20% 98%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 20% 98%;
+
+  --border: 217.2 32.4% 17.5%;
+  --input: 217.2 32.4% 17.5%;
+  --ring: 217.2 91.2% 59.8%;
+
+  /* 新增：el-table 专用颜色变量 (暗黑模式) */
+  --el-table-bg: 220 80% 8%; /* 表格主体背景，比页面背景略亮 */
+  --el-table-header-bg: 220 80% 12%; /* 表格头部背景，比表格主体背景略亮 */
+  --el-table-hover-bg: 220 80% 12%; /* 表格行悬停背景 */
+
+  /* 新增：Element Plus 输入框/选择框相关颜色变量 (暗黑模式) */
+  --el-fill-color-blank: hsl(var(--input));
+  --el-border-color: hsl(var(--border));
+  --el-text-color-regular: hsl(var(--foreground));
+  --el-text-color-placeholder: hsl(var(--muted-foreground));
+  --el-border-color-hover: hsl(var(--primary));
+  --el-color-primary: hsl(var(--primary));
+  --el-color-primary-light-9: hsl(var(--primary) / 0.1);
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: hsl(var(--background)); /* 应用页面背景色 */
+  color: hsl(var(--foreground)); /* 应用前景色 */
+  transition: background-color 0.3s ease, color 0.3s ease; /* 添加过渡效果 */
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground));
+}
+
+/* Element Plus 暗黑模式适配 */
+// 菜单
+.el-menu {
+  background-color: hsl(var(--card)) !important;
+  border-right: 1px solid hsl(var(--border)) !important;
+}
+
+.el-menu-item {
+  color: hsl(var(--foreground)) !important;
+}
+
+.el-menu-item:hover {
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.el-menu-item.is-active {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+.el-sub-menu__title {
+  color: hsl(var(--foreground)) !important;
+}
+
+.el-sub-menu__title:hover {
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+// 表单组件
+// 移除对 .el-input__wrapper 和 .el-input__inner 的直接背景/边框/颜色覆盖
+// 而是通过覆盖 Element Plus 自身的 CSS 变量来控制
+.el-input__wrapper {
+  box-shadow: none !important; /* 移除默认阴影 */
+}
+
+.el-textarea__inner {
+  background-color: hsl(var(--input)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+// el-select 下拉菜单和选项样式 (已在上次修复，保持不变)
+.el-select-dropdown {
+  background-color: hsl(var(--popover)) !important;
+  border-color: hsl(var(--border)) !important;
+  box-shadow: var(--el-box-shadow-light) !important;
+}
+
+.el-select-dropdown__item {
+  color: hsl(var(--popover-foreground)) !important;
+}
+
+.el-select-dropdown__item.hover,
+.el-select-dropdown__item:hover {
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.el-select-dropdown__item.selected {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+
+.el-button {
+  border-color: hsl(var(--border)) !important;
+}
+
+.el-button--default {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.el-button--default:hover {
+  background-color: hsl(var(--muted)) !important;
+}
+
+.el-button--primary {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+.el-button--primary:hover {
+  background-color: hsl(var(--primary) / 0.9) !important; /* 稍微变暗 */
+}
+
+.el-button--danger {
+  background-color: hsl(var(--destructive)) !important;
+  color: hsl(var(--destructive-foreground)) !important;
+}
+
+.el-button--danger:hover {
+  background-color: hsl(var(--destructive) / 0.9) !important;
+}
+
+// 表格
+.el-table {
+  background-color: hsl(var(--el-table-bg)) !important; /* 表格主体背景使用专用变量 */
+  color: hsl(var(--foreground)) !important;
+}
+
+.el-table th.el-table__cell {
+  background-color: hsl(var(--el-table-header-bg)) !important; /* 表头背景使用专用变量 */
+  color: hsl(var(--muted-foreground)) !important;
+  border-bottom-color: hsl(var(--border)) !important;
+}
+
+.el-table td.el-table__cell {
+  border-bottom-color: hsl(var(--border)) !important;
+}
+
+/* 强制设置表格行和单元格的背景色，解决“纯白色”问题 */
+.el-table__body tr,
+.el-table__body tr.el-table__row {
+  background-color: hsl(var(--el-table-bg)) !important;
+  transition: background-color 0.3s ease !important; /* 确保基础过渡 */
+}
+
+.el-table__body tr > td.el-table__cell {
+  background-color: inherit !important; /* 继承行的背景色 */
+  transition: background-color 0.3s ease !important; /* 确保单元格过渡 */
+}
+
+
+/* 增强表格行悬停样式，覆盖 Element Plus 内部类 */
+.el-table__body tr:hover,
+.el-table__body tr.hover-row, /* Element Plus 内部可能使用的类 */
+.el-table__body tr.el-table__row.is-hover {
+  background-color: hsl(var(--el-table-hover-bg)) !important;
+  transition: background-color 0.3s ease !important;
+}
+
+/* 确保悬停时单元格的背景色也正确应用 */
+.el-table__body tr:hover > td,
+.el-table__body tr.hover-row > td,
+.el-table__body tr.el-table__row.is-hover > td {
+  background-color: hsl(var(--el-table-hover-bg)) !important;
+  transition: background-color 0.3s ease !important;
+}
+
+
+// 弹窗
+.el-dialog {
+  background-color: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+}
+
+.el-dialog__header {
+  border-bottom-color: hsl(var(--border)) !important;
+}
+
+.el-dialog__title {
+  color: hsl(var(--foreground)) !important;
+}
+
+// 下拉菜单 (el-dropdown-menu 已经处理，这里是 el-select 的下拉菜单)
+// 注意：el-select-dropdown 和 el-dropdown-menu 是不同的组件，但可能共享一些变量
+// 确保 el-select-dropdown 的样式也正确
+.el-dropdown-menu {
+  background-color: hsl(var(--popover)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.el-dropdown-menu__item {
+  color: hsl(var(--popover-foreground)) !important;
+}
+
+.el-dropdown-menu__item:hover {
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+// 面包屑
+.el-breadcrumb__inner {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.el-breadcrumb__inner:hover {
+  color: hsl(var(--foreground)) !important;
+}
+
+// 分页
+.el-pagination {
+  color: hsl(var(--foreground)) !important;
+}
+
+.el-pagination button {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.el-pagination button:hover {
+  color: hsl(var(--primary)) !important;
+}
+
+.el-pagination .el-pager li {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.el-pagination .el-pager li:hover {
+  color: hsl(var(--primary)) !important;
+}
+
+.el-pagination .el-pager li.is-active {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+/* 全局过渡动画 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: all 0.3s ease;
+}
+
+.slide-enter-from {
+  transform: translateX(-100%);
+}
+
+.slide-leave-to {
+  transform: translateX(100%);
+}
